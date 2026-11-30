@@ -29,9 +29,7 @@ forward:
 ;     mov ax, word ptr es:[di]
 ;     mov word ptr es:[di + 2], ax
 ;     sub di, 2
-
     loop forward
-
     pop ax
 
     mov di, BP ;remove this
@@ -43,7 +41,7 @@ forward:
     add bp, 160
     cmp bp, 4000
     jb nextrow
-    mov dx, 5
+    mov dx, 1
 
 delay:
     mov cx, 0ffffh

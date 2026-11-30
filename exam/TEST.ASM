@@ -1,10 +1,19 @@
-prompt db 'Please enter 1 or 2:', 13D, 10D,'$'
-Song1 db 'Heaven knows'
-Song2 db 'Blue Sky is in pain', 13d, 10d,'$'
+mov ax, 0b800h
+mov es, ax
+mov si, 0 
 
-ASK:
-mov dx, offset prompt
-mov ah, 09h
-int 21h
+start:
+    mov bp, 0
 
-GET: 
+nextrow:
+    mov di, BP
+    mov ax, word ptr es:[di]
+    push AX
+    add di, 2
+    mov cx, 79
+
+forward:
+    mov ax, word ptr es:[di]
+    mov word ptr es:[di - 2], ax
+    add di, 2 
+    
