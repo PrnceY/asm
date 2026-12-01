@@ -9,6 +9,9 @@ mov es, ax
 mov ax, 0
 int 33h
 
+mov ax, 1        ; ← add this
+int 33h          ; ← and this (shows mouse cursor)
+
 main:
     ; --- check keyboard (non-blocking) ---
     mov ah, 1
@@ -24,6 +27,8 @@ main:
     je set_blue
     cmp al, '4'
     je set_white
+    cmp al, '5'
+    je set_purp
     cmp al, 27
     je done
     jmp mouse_check
@@ -44,6 +49,10 @@ set_white:
     mov b[color], 15
     jmp mouse_check
 
+set_purp:
+    mov b[color], 5 
+    jmp mouse_check
+
 mouse_check:
     mov ax, 3
     int 33h
@@ -62,6 +71,8 @@ mouse_check:
     jmp main
 
 done:
+    mov ax, 2
+    int 33h
     mov ax, 0003h
     int 10h
     int 20h
