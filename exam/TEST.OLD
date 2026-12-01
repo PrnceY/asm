@@ -1,23 +1,64 @@
-
-mov ax, 9;
-mov bx, 9;
-
-cmp ax, bx;
-je same
+; ask for column 1-9, rotate only that column downward (wraps)
 
 mov ah, 9
-mov dx, OFFSET alternate
-int 21h
-jmp finish
+mov dx, offset msg
+int 21h                     ; print the prompt
 
-same: 
-    mov ah, 9
-    mov dx, OFFSET message
-    int 21h
+mov ah, 1
+int 21h                     ; read one key into al
+sub al, '0'                 ; '1' -> 0, '2' -> 1 ... '9' -> 8
+mov ah, 0
+add ax, ax                  ; x2 = byte offset (2 bytes per column)
+mov bx, ax                  ; bx = chosen column offset (kept safe)
 
-finish:
-    mov 4CH
-    int 21h
+mov ax, 0b800h
+mov es, ax
+mov si, 0
 
-message db 'They are equal$'
-alternate db 'They are not equal$'
+start:
+    mov di, bx
+    add di, 3840            ; bottom cell of that column
+    mov ax, word ptr es:[di]
+    push ax                 ; save bottom cell
+    sub di, 160             ; row 23
+    mov cx, 24
+start:
+    mov bp, 0                ; first column
+nextcol:
+    mov di, bp
+    add di, 3840
+    mov ax, word ptr es:[di]
+    push ax
+    sub di, 160
+    mov cx, 24
+rotate:
+    mov ax, word ptr es:[di]
+    mov word ptr es:[di + 160], ax
+    sub di, 160
+    loop rotate
+
+    pop ax
+    mov word ptr es:[bp], ax
+
+    add bp, 2            
+    cmp bp, bx              
+    jb nextcol
+
+    mov dx, 5
+delay:
+    mov cx, 0ffffh
+doit:
+    dec cx
+    cmp cx, 0
+    ja doit
+    dec dx
+    cmp dx, 0
+    ja delay
+
+    inc si
+    cmp si, 25              ; 25 rows = one full cycle
+    jb start
+
+int 20h
+
+msg db 'Enter a Number (1 - 9): $'
