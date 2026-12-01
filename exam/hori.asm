@@ -59,5 +59,6 @@ doit:
     cmp si, 80
     jb start
 
+    mov ax, 4c00h
     int 21h
  

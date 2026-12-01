@@ -39,7 +39,7 @@ rotate:
     cmp bp, 160
     jb nextcol
 
-    mov dx, 5
+    mov dx, 1
 delay:
     mov cx, 0ffffh
 doit:
@@ -55,4 +55,5 @@ doit:
     cmp si, 25               ; 25 rows = one full cycle
     jb start
 
+mov ax, 4c00h
 int 21h
