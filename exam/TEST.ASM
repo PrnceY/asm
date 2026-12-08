@@ -1,5 +1,6 @@
 ; ask for column 1-9, rotate only that column downward (wraps)
 
+
 mov ah, 9
 mov dx, offset msg
 int 21h                     ; print the prompt
